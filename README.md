@@ -36,7 +36,7 @@
 - **Physical interaction** — In a *Chain of Causation* (CoC), the physical outcome of one action sets the initial conditions for the next. PhysTracer finds and annotates clips that preserve these links. Training on them makes collisions, falls, and surface contact more consistent and lets changes to the scene carry into later interactions. Scaling the training set from 150K to 1.2M examples raised the Physical Score from **32.43** to **68.07** for ABot-World 0.5 Iris and from **41.50** to **84.32** for ABot-World 0.5 Halo.
 - **Action and prompt control** — Steer the character with the keyboard while Prompt Switch introduces new events through language, without stopping the rollout. During training, EventAlign ties each local prompt to its own interval in the video latents, so events take effect at the right moment.
 - **Streaming video and audio** — Iris (5B) streams video at **21 FPS** on a single RTX 5090. Halo (30B) generates video and synchronized audio in one diffusion transformer and streams at **24 FPS**: **480p** on one NVIDIA B200 or **720p** on four.
-- **Streaming decoding** — FantasyDecoder decodes each chunk as soon as it arrives, reusing features from the previous chunk. On 480p, 22-frame clips, it delivers **8.26×** the decoding throughput of the native Wan2.2 causal decoder, improves PSNR by **0.79 dB**, and reduces temporal flicker by **13.9%**.
+- **Streaming decoding** — FantasyDecoder decodes each chunk as soon as it arrives, reusing features from the previous chunk. On 480p, 21-frame clips, it delivers **8.26×** the decoding throughput of the native Wan2.2 causal decoder, improves PSNR by **0.79 dB**, and reduces temporal flicker by **13.9%**.
 
 <a name="models"></a>
 
@@ -75,6 +75,8 @@ modelscope download amap_cvlab/ABot-World-0-5-5B-Iris --local_dir checkpoints/AB
 modelscope download amap_cvlab/ABot-World-0-5-5B-Iris-BiT --local_dir checkpoints/ABot-World-0-5-5B-Iris-BiT
 ```
 
+**Custom resolution.** Iris defaults to 720p-class output (1280 × 704). For a custom `W × H` (both divisible by 32), set the last two values of `image_or_video_shape` in [`configs/iris/long_forcing_dmd.yaml`](configs/iris/long_forcing_dmd.yaml) to `[H // 16, W // 16]`; for Gradio, also update `STREAM_WIDTH` and `STREAM_HEIGHT` in [`abot_world/iris/config.py`](abot_world/iris/config.py). The [KV cache allocator](abot_world/iris/pipeline/causal_inference.py#L859) computes `local_attn_size * (H // 32) * (W // 32) + extra_tokens`, where `extra_tokens` is computed from the references. The default window holds `21 * 22 * 40 = 18,480` video tokens before reference tokens.
+
 ## 🤗 Gradio Demo
 
 ```bash
@@ -109,7 +111,7 @@ bounded cache. It replaces video decoding only; Wan2.2 VAE still encodes the
 input image and references. Iris uses relative RoPE with either decoder.
 Use `--config configs/iris/long_forcing_dmd.yaml` for TAEW2.2 instead.
 
-In the report's **480p, 22-frame decoder benchmark** on RTX A6000,
+In the report's **480p, 21-frame decoder benchmark** on RTX A6000,
 FantasyDecoder ran at **68.63 vs. 8.31 FPS** for native Wan2.2 (**8.26×**),
 with higher PSNR (**33.47 vs. 32.68 dB**), lower LPIPS (**0.0516 vs. 0.0582**),
 and less flicker (**0.01939 vs. 0.02252**). These are decoder results, not
