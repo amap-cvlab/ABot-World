@@ -1,10 +1,12 @@
 # Research image sources
 
-These unmodified thumbnails are from the respective project pages. They depict
+These thumbnails, title artwork and video stills come from the respective projects. They depict
 research examples and should not be described as ABot-World-0.5 demonstrations.
 The copyright holder has authorized these images for use on the project site.
 
-- `longforcing-scifi.jpg`: LongForcing, a 30-second third-person example poster. [Source image](https://fantasy-amap.github.io/LongForcing/videos/scifi-facility.jpg); [project](https://fantasy-amap.github.io/LongForcing/).
+- `longforcing-title.webp` pairs two ten-minute LongForcing rollouts. The upper row shows [Game Factory](https://fantasy-amap.github.io/LongForcing/videos/game-0000.mp4) and the lower row shows [Sunset Altar](https://fantasy-amap.github.io/LongForcing/videos/game-0005.mp4). Each row samples 0, 30 and 59 seconds of the official 10× preview. The [project page](https://fantasy-amap.github.io/LongForcing/) supplies the paper title and its [share image](https://fantasy-amap.github.io/LongForcing/og.png) supplies the wordmark.
 - `onela-robotics.jpg`: OneLA, selected generated robotics rollout poster. [Source image](https://fantasy-amap.github.io/OneLA/assets/robotics.jpg); [project](https://fantasy-amap.github.io/OneLA/).
-- `gad-static.jpg`: GAD, static-scene comparison poster showing input, ground truth, baseline methods and GAD. [Source image](https://fantasy-amap.github.io/GAD/assets/images/static-1-poster.jpg); [project](https://fantasy-amap.github.io/GAD/).
-- `trifold-reconstruction.jpg`: TriFold, reconstruction scene 342 preview. [Source image](https://fantasy-amap.github.io/TriFold/assets/splats/thumb_recon_342.jpg); [project](https://fantasy-amap.github.io/TriFold/).
+- `gad-title.webp` adapts the site's [original courtyard illustration](./gad-static.jpg). The four camera positions and the lines connecting the views to the gate come from that artwork. The subtitle spells out [Geometry Attention Distillation](https://fantasy-amap.github.io/GAD/).
+- `trifold-title.webp` retains the kitchen interior, cutaway view and wordmark from the site's [original TriFold cover](./trifold-reconstruction.jpg). The full paper title follows the [official project page](https://fantasy-amap.github.io/TriFold/) and [paper](https://arxiv.org/abs/2610.23050).
+- `fantasyevo-title.webp` uses the opening frame of the [official FantasyEvo film](https://fantasy-amap.github.io/FantasyEvo/assets/hero-web.mp4), fitted to 1920 × 1080 with the original lettering intact. [Project](https://fantasy-amap.github.io/FantasyEvo/).
+- `fantasyworld-title.webp` uses the supplied FantasyWorld title artwork over two examples from the [official film](https://fantasy-amap.github.io/fantasy-world/assets/fantasyworld/FantasyWorld-1.0-480p.mp4). The upper row pairs the café [video](https://fantasy-amap.github.io/fantasy-world/assets/fantasyworld/video_5.mp4) and [3D point cloud](https://fantasy-amap.github.io/fantasy-world/assets/fantasyworld/pc_5.mp4) at 6.0 seconds. The lower row pairs the kitchen [video](https://fantasy-amap.github.io/fantasy-world/assets/fantasyworld/video_6.mp4) and [3D point cloud](https://fantasy-amap.github.io/fantasy-world/assets/fantasyworld/pc_6.mp4) at 1.2 seconds. [Project](https://fantasy-amap.github.io/fantasy-world/).

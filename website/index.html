@@ -12,8 +12,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/world-05.css">
   <link rel="stylesheet" href="./css/hls-video.css">
+  <link rel="stylesheet" href="./css/scaling.css">
   <script defer src="./assets/vendor/hls.js-1.7.4/hls.min.js"></script>
   <script defer src="./js/hls-video.js"></script>
+  <script defer src="./js/scaling.js"></script>
   <script defer src="./js/world-05.js"></script>
 </head>
 <body>
@@ -81,7 +83,7 @@
           <article class="feature feature-physical">
             <div class="feature-text">
               <h3>Physical interaction</h3>
-              <p>On our held-out benchmark of 319 video cases, scaling the training set from 150K to 1.2M examples raised the Physical Score from <strong>32.43 to 68.07</strong> for ABot-World 0.5 Iris and from <strong>41.50 to 84.32</strong> for ABot-World 0.5 Halo. The score measures physical and causal consistency.</p>
+              <p>On our held-out benchmark of 319 video cases, scaling the training set from 150K to 1.2M examples raised the <a href="#scaling">overall physics score</a> from <strong>32.43 to 68.07</strong> for ABot-World 0.5 Iris and from <strong>41.50 to 84.32</strong> for ABot-World 0.5 Halo. The score measures physical and causal consistency.</p>
             </div>
             <figure class="feature-media">
               <div class="hls-frame">
@@ -162,15 +164,144 @@
       </div>
     </section>
 
+    <section id="scaling" class="scaling" aria-labelledby="scaling-title">
+      <div class="section-shell">
+        <div class="scaling-heading">
+          <h2 id="scaling-title">Scaling physical reliability</h2>
+          <p>As the training set grows from 150K to 1.2M samples, Iris and Halo both more than double their overall physics score on the same 319 held-out cases.</p>
+        </div>
+        <figure class="scaling-figure" aria-labelledby="scaling-title" aria-describedby="scaling-caption">
+          <div class="scale-workbench" data-ui hidden>
+            <div class="scale-controls">
+              <label class="scale-label" for="scale-measure">Measure</label>
+              <div class="scale-select-wrap"><select id="scale-measure"></select></div>
+              <p class="scale-sample"><strong id="scale-current"></strong> training samples</p>
+              <dl class="scale-readings">
+                <div><dt><i class="scale-key scale-key-iris" aria-hidden="true"></i>Iris</dt><dd id="scale-iris"></dd></div>
+                <div><dt><i class="scale-key scale-key-halo" aria-hidden="true"></i>Halo</dt><dd id="scale-halo"></dd></div>
+              </dl>
+            </div>
+            <div class="scale-chart">
+              <p class="scale-unit">Score</p>
+              <div class="scale-axis-y" aria-hidden="true"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="scale-plot">
+                <svg class="scale-graph" aria-hidden="true" focusable="false">
+                  <g class="scale-guides"></g>
+                  <line class="scale-cursor"></line>
+                  <g class="scale-series"></g>
+                </svg>
+              </div>
+              <div class="scale-ruler">
+                <input id="scale-samples" type="range" min="0" max="7" step="1" value="7" aria-label="Training samples">
+                <div class="scale-ticks" aria-hidden="true"></div>
+                <label class="scale-x-title" for="scale-samples">Training samples</label>
+              </div>
+            </div>
+            <p class="scale-insight"></p>
+          </div>
+          <figcaption id="scaling-caption">Qwen3.8-27B scores each rollout for physical and causal consistency. The overall physics score is the mean of the five dimension scores on a 0–100 scale.</figcaption>
+        </figure>
+        <details class="scale-data" open>
+          <summary>View all scores</summary>
+          <div class="scale-tables">
+            <table data-insight="At 750K samples, Halo scores 69.37, already above the 68.07 Iris reaches at 1.2M.">
+              <caption>Overall physics score</caption>
+              <thead><tr><th scope="col">Samples</th><th scope="col">Iris</th><th scope="col">Halo</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">150K</th><td>32.43</td><td>41.50</td></tr>
+                <tr><th scope="row">300K</th><td>39.78</td><td>42.89</td></tr>
+                <tr><th scope="row">450K</th><td>40.12</td><td>44.01</td></tr>
+                <tr><th scope="row">600K</th><td>43.92</td><td>57.33</td></tr>
+                <tr><th scope="row">750K</th><td>53.03</td><td>69.37</td></tr>
+                <tr><th scope="row">900K</th><td>56.15</td><td>73.61</td></tr>
+                <tr><th scope="row">1.05M</th><td>61.54</td><td>81.26</td></tr>
+                <tr><th scope="row">1.2M</th><td>68.07</td><td>84.32</td></tr>
+              </tbody>
+            </table>
+            <table data-insight="At 1.2M samples, the models are nearly tied on collisions, from blocking an object to knocking it aside.">
+              <caption>Collision</caption>
+              <thead><tr><th scope="col">Samples</th><th scope="col">Iris</th><th scope="col">Halo</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">150K</th><td>71.6</td><td>77.8</td></tr>
+                <tr><th scope="row">300K</th><td>78.2</td><td>79.4</td></tr>
+                <tr><th scope="row">450K</th><td>78.6</td><td>79.1</td></tr>
+                <tr><th scope="row">600K</th><td>80.8</td><td>84.9</td></tr>
+                <tr><th scope="row">750K</th><td>86.4</td><td>89.7</td></tr>
+                <tr><th scope="row">900K</th><td>86.1</td><td>89.3</td></tr>
+                <tr><th scope="row">1.05M</th><td>89.1</td><td>93.1</td></tr>
+                <tr><th scope="row">1.2M</th><td>92.8</td><td>92.9</td></tr>
+              </tbody>
+            </table>
+            <table data-insight="Both models struggle with falls at 150K samples. At 1.2M, Iris scores 64.2 and Halo reaches 73.1.">
+              <caption>Gravity</caption>
+              <thead><tr><th scope="col">Samples</th><th scope="col">Iris</th><th scope="col">Halo</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">150K</th><td>1.0</td><td>1.7</td></tr>
+                <tr><th scope="row">300K</th><td>3.1</td><td>3.3</td></tr>
+                <tr><th scope="row">450K</th><td>3.9</td><td>4.2</td></tr>
+                <tr><th scope="row">600K</th><td>17.3</td><td>24.3</td></tr>
+                <tr><th scope="row">750K</th><td>29.5</td><td>42.7</td></tr>
+                <tr><th scope="row">900K</th><td>37.0</td><td>55.2</td></tr>
+                <tr><th scope="row">1.05M</th><td>50.8</td><td>68.8</td></tr>
+                <tr><th scope="row">1.2M</th><td>64.2</td><td>73.1</td></tr>
+              </tbody>
+            </table>
+            <table data-insight="Responses to contact with other characters show the widest gap at 1.2M samples. Halo scores 78.8 and Iris scores 29.6.">
+              <caption>NPC contact</caption>
+              <thead><tr><th scope="col">Samples</th><th scope="col">Iris</th><th scope="col">Halo</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">150K</th><td>22.3</td><td>34.9</td></tr>
+                <tr><th scope="row">300K</th><td>28.8</td><td>33.7</td></tr>
+                <tr><th scope="row">450K</th><td>29.3</td><td>37.6</td></tr>
+                <tr><th scope="row">600K</th><td>24.8</td><td>55.4</td></tr>
+                <tr><th scope="row">750K</th><td>26.7</td><td>65.9</td></tr>
+                <tr><th scope="row">900K</th><td>26.3</td><td>65.8</td></tr>
+                <tr><th scope="row">1.05M</th><td>28.9</td><td>76.2</td></tr>
+                <tr><th scope="row">1.2M</th><td>29.6</td><td>78.8</td></tr>
+              </tbody>
+            </table>
+            <table data-insight="Footprints, tracks and ripples depend on the surface. With more data, both models improve from below 20 to above 84.">
+              <caption>Surface interaction</caption>
+              <thead><tr><th scope="col">Samples</th><th scope="col">Iris</th><th scope="col">Halo</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">150K</th><td>16.1</td><td>17.9</td></tr>
+                <tr><th scope="row">300K</th><td>19.9</td><td>20.2</td></tr>
+                <tr><th scope="row">450K</th><td>21.3</td><td>21.7</td></tr>
+                <tr><th scope="row">600K</th><td>37.3</td><td>38.5</td></tr>
+                <tr><th scope="row">750K</th><td>60.4</td><td>62.8</td></tr>
+                <tr><th scope="row">900K</th><td>69.8</td><td>73.1</td></tr>
+                <tr><th scope="row">1.05M</th><td>75.5</td><td>80.1</td></tr>
+                <tr><th scope="row">1.2M</th><td>84.8</td><td>86.1</td></tr>
+              </tbody>
+            </table>
+            <table data-insight="This score tests whether changes persist after the camera looks away. From 300K to 1.2M samples, Halo rises from 77.8 to 90.7 while Iris finishes near 69.">
+              <caption>Long-term memory</caption>
+              <thead><tr><th scope="col">Samples</th><th scope="col">Iris</th><th scope="col">Halo</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">150K</th><td>51.2</td><td>75.3</td></tr>
+                <tr><th scope="row">300K</th><td>68.9</td><td>77.8</td></tr>
+                <tr><th scope="row">450K</th><td>67.5</td><td>77.4</td></tr>
+                <tr><th scope="row">600K</th><td>59.4</td><td>83.5</td></tr>
+                <tr><th scope="row">750K</th><td>62.2</td><td>85.8</td></tr>
+                <tr><th scope="row">900K</th><td>61.6</td><td>84.7</td></tr>
+                <tr><th scope="row">1.05M</th><td>63.4</td><td>88.1</td></tr>
+                <tr><th scope="row">1.2M</th><td>69.0</td><td>90.7</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <section id="research" class="research">
       <div class="section-shell">
         <div class="research-heading">
           <h2>Related research</h2>
-          <p>Explore work from our research community on long-horizon generation, action, geometry, and 3D scene representations.</p>
+          <p>Explore work from our research community on long rollouts, action control, physical reasoning, and 3D geometry.</p>
         </div>
         <div class="research-grid">
           <article class="research-work">
-            <a class="research-image" href="https://fantasy-amap.github.io/LongForcing/" aria-label="Explore the LongForcing project"><img src="./assets/research/longforcing-scifi.jpg" alt="A scene from the LongForcing project" loading="lazy"></a>
+            <a class="research-image" href="https://fantasy-amap.github.io/LongForcing/" aria-label="Explore the LongForcing project"><img src="./assets/research/longforcing-title.webp" width="1920" height="1080" alt="Three moments from each of two LongForcing rollouts, in a factory and at a sunset altar." loading="lazy"></a>
             <div class="research-copy"><h3>LongForcing</h3><p>Extends teacher supervision to reduce drift in long autoregressive rollouts. Halo applies this distillation method to synchronized video and audio.</p><a href="https://fantasy-amap.github.io/LongForcing/">Explore LongForcing <span aria-hidden="true">↗</span></a><a href="https://amap-cvlab.github.io/abot-world-0-24h/">ABot-World-0 24-hour experiment <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="research-work">
@@ -178,12 +309,20 @@
             <div class="research-copy"><h3>OneLA</h3><p>Learns a shared latent action space from videos without action labels for world model control across domains.</p><a href="https://fantasy-amap.github.io/OneLA/">Explore OneLA <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="research-work">
-            <a class="research-image research-image-contain" href="https://fantasy-amap.github.io/GAD/" aria-label="Explore the GAD project"><img src="./assets/research/gad-static.jpg" alt="GAD project comparison of cross-view attention" loading="lazy"></a>
+            <a class="research-image" href="https://fantasy-amap.github.io/GAD/" aria-label="Explore the GAD project"><img src="./assets/research/gad-title.webp" width="1920" height="1080" alt="Four camera positions linked to matching points on the same courtyard gate." loading="lazy"></a>
             <div class="research-copy"><h3>GAD</h3><p>Distills cross-frame correspondences from a geometry model into video attention to better preserve scene geometry and moving object structure.</p><a href="https://fantasy-amap.github.io/GAD/">Explore GAD <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="research-work">
-            <a class="research-image" href="https://fantasy-amap.github.io/TriFold/" aria-label="Explore the TriFold project"><img src="./assets/research/trifold-reconstruction.jpg" alt="A reconstructed 3D scene from the TriFold project" loading="lazy"></a>
+            <a class="research-image" href="https://fantasy-amap.github.io/TriFold/" aria-label="TriFold: Folding Irregular 3D Gaussians into Structured Latents for 3D Scene Generation"><img src="./assets/research/trifold-title.webp" width="1920" height="1080" alt="TriFold cover showing a kitchen interior alongside a cutaway view of the same room." loading="lazy"></a>
             <div class="research-copy"><h3>TriFold</h3><p>Encodes irregular 3D Gaussian scenes into multi-slot triplane latents and adaptively reconstructs geometry and appearance with high fidelity. The same latent space supports image- and point-cloud-conditioned scene generation.</p><a href="https://fantasy-amap.github.io/TriFold/">Explore TriFold <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="research-work">
+            <a class="research-image" href="https://fantasy-amap.github.io/FantasyEvo/" aria-label="Explore the FantasyEvo project"><img src="./assets/research/fantasyevo-title.webp" width="1920" height="1080" alt="FantasyEvo title over a grid of nine physical interaction clips." loading="lazy"></a>
+            <div class="research-copy"><h3>FantasyEvo</h3><p>Uses feedback on generated clips to learn prompt-writing rules for each video model, improving how it depicts physical events.</p><a href="https://fantasy-amap.github.io/FantasyEvo/">Explore FantasyEvo <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="research-work">
+            <a class="research-image" href="https://fantasy-amap.github.io/fantasy-world/" aria-label="Explore the FantasyWorld project"><img src="./assets/research/fantasyworld-title.webp" width="1920" height="1080" alt="FantasyWorld pairs video frames of a café and a kitchen on the left with their 3D point clouds on the right." loading="lazy"></a>
+            <div class="research-copy"><h3>FantasyWorld</h3><p>Predicts video and 3D geometry together in one pass, helping a scene hold its shape as the camera moves.</p><a href="https://fantasy-amap.github.io/fantasy-world/">Explore FantasyWorld <span aria-hidden="true">↗</span></a></div>
           </article>
         </div>
       </div>
