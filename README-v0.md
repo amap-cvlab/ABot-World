@@ -34,6 +34,7 @@
 
 ## 📢 News
 
+- 2026-12-04: **ABot-World-0.5** is now available with stronger physical reliability and native audiovisual streaming (**Iris-5B** / **Halo-30B**). Visit the [Project Page](https://amap-cvlab.github.io/ABot-World/) for the latest results.
 - 2026-09-08: Docker environment image is now available on Docker Hub and Alibaba Cloud Container Registry.
 - 2026-08-15: We released an experimental [24-hour uninterrupted rollout demo](https://amap-cvlab.github.io/abot-world-0-24h/). Check it out!
 - 2026-08-03: We released the dataset of `500-hour` training data.
@@ -208,7 +209,7 @@ This project builds on and is inspired by the following open-source projects: [C
 - [x] Local Gradio Demo Release
 - [x] Causal Student Model Release
 - [x] Technical Report (Arxiv)
-- [ ] Bidirectional Teacher Model Release
+- [x] Bidirectional Teacher Model Release
 - [x] 500-Hour Video Training Dataset with Accurate Action Annotations
 
 ## 📝 Citation
