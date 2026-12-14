@@ -1,11 +1,10 @@
-html:has(#scaling:target, #research:target) { scroll-behavior: auto; }
 .scaling {
-  --field: #112e46;
-  --paper: #f2f9fd;
-  --quiet: #bdcfdd;
-  --halo: #78dcfa;
-  --iris: #e3eff9;
-  --rule: #456076;
+  --field: #081e38;
+  --paper: #fff;
+  --quiet: #c2d8ed;
+  --halo: #67d9ff;
+  --iris: #eaf6ff;
+  --rule: #3e5b78;
   background: var(--field);
   color: var(--paper);
   padding-block: var(--section-space);
@@ -13,16 +12,16 @@ html:has(#scaling:target, #research:target) { scroll-behavior: auto; }
 }
 .scaling [hidden] { display: none; }
 .scaling-heading { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6%; align-items: start; }
-.scaling-heading h2 { margin: 0; max-width: 15ch; text-wrap: balance; font-size: clamp(2.5rem, 5vw, 5.9rem); line-height: 1.02; letter-spacing: -.05em; font-weight: 600; }
-.scaling-heading p { margin: 0; max-width: 44ch; font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.5; color: var(--paper); }
+.scaling-heading h2 { max-width: 15ch; }
+.scaling-heading p { max-width: 44ch; font-size: clamp(1.07rem, 1.49vw, 1.53rem); line-height: 1.48; color: var(--paper); }
 .scaling-figure { margin-top: clamp(32px, 4.1vw, 60px); }
-.scale-workbench { display: grid; grid-template-columns: minmax(220px, .78fr) minmax(0, 2fr); grid-template-areas: 'controls chart' 'insight chart'; grid-template-rows: max-content 1fr; gap: 24px clamp(32px, 5.4vw, 90px); align-items: start; }
+.scale-workbench { display: grid; grid-template-columns: minmax(14rem, .78fr) minmax(0, 2fr); grid-template-areas: 'controls chart' 'insight chart'; grid-template-rows: max-content 1fr; gap: 24px clamp(32px, 5.4vw, 90px); align-items: start; }
 .scale-controls { grid-area: controls; }
 .scale-label, .scale-unit, .scale-x-title, .scale-axis-y, .scale-ticks { color: var(--quiet); font-size: .875rem; line-height: 1.3; }
 .scale-label { display: block; margin-bottom: 7px; }
 .scale-select-wrap { display: inline-grid; position: relative; max-width: 100%; }
 .scale-select-wrap::after { content: ''; position: absolute; right: 17px; top: calc(50% - 5px); width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
-#scale-measure { font: inherit; font-size: 1rem; font-weight: 600; appearance: none; width: 100%; min-height: 44px; padding: 7px 39px 7px 14px; border: none; border-radius: 4px; color: var(--paper); background: #23465e; cursor: pointer; }
+#scale-measure { font: inherit; font-size: 1rem; font-weight: 600; appearance: none; width: 100%; min-height: 46px; padding: 7px 39px 7px 14px; border: 1px solid #477096; border-radius: 10px; color: var(--paper); background: #143659; cursor: pointer; }
 #scale-measure:hover { background: #30556f; }
 .scaling :focus-visible { outline: 3px solid var(--halo); outline-offset: 3px; }
 .scale-sample { color: var(--quiet); font-size: .94rem; margin: 27px 0 8px; }
@@ -72,13 +71,13 @@ html:has(#scaling:target, #research:target) { scroll-behavior: auto; }
 .scale-tables th:first-child { text-align: left; }
 .scale-tables thead { color: var(--quiet); border-bottom: 1px solid var(--rule); }
 .scale-tables tbody th { font-weight: 400; }
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .scaling-heading { gap: 4%; }
-  .scale-workbench { grid-template-columns: minmax(195px,.85fr) minmax(0,1.8fr); column-gap: 24px; }
+  .scale-workbench { grid-template-columns: minmax(14rem,.85fr) minmax(0,1.8fr); column-gap: 24px; }
   .scale-tables { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .scale-ticks span:nth-child(2n):not(:last-child), .scale-ticks span:nth-last-child(2) { visibility: hidden; }
 }
-@media (max-width: 700px) {
+@media (max-width: 780px) {
   .scaling-heading { display: block; }
   .scaling-heading h2 { max-width: 100%; font-size: clamp(2rem, 7.2vw, 3rem); }
   .scaling-heading p { margin-top: 16px; }
@@ -102,4 +101,8 @@ html:has(#scaling:target, #research:target) { scroll-behavior: auto; }
 }
 @media (max-width: 495px) {
   .scale-tables { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 379px) {
+  .scale-controls { grid-template-columns: minmax(0,1fr); }
+  .scale-readings dd { font-size: 1.7rem; }
 }
