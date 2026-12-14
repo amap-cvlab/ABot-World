@@ -11,11 +11,13 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&amp;display=swap">
   <link rel="preload" href="./assets/world-05/launch.webp" as="image">
   <link rel="stylesheet" href="./css/hls-video.css">
+  <link rel="stylesheet" href="./css/world.css">
   <link rel="stylesheet" href="./css/world-05.css">
   <link rel="stylesheet" href="./css/scaling.css">
   <script defer src="./assets/vendor/hls.js-1.7.4/hls.min.js"></script>
   <script defer src="./js/hls-video.js"></script>
   <script defer src="./js/scaling.js"></script>
+  <script defer src="./js/world.js"></script>
   <script defer src="./js/world-05.js"></script>
 </head>
 <body>
@@ -34,7 +36,7 @@
         <a class="nav-report" href="https://arxiv.org/abs/2612.05986" aria-label="Read the ABot-World-0.5 report on arXiv">Report</a>
         <a href="https://abot-world.amap.com">Studio</a>
         <a href="https://go.reactor.inc/abot-halo">Reactor</a>
-        <a class="nav-github" href="https://github.com/amap-cvlab/ABot-World">
+        <a class="nav-primary nav-github" href="https://github.com/amap-cvlab/ABot-World">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.26 3.38.96.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.6.23 2.79.11 3.08.75.82 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
           GitHub
         </a>
@@ -70,7 +72,7 @@
     </section>
 
     <section id="introduction" class="intro section-shell">
-      <div class="intro-title">
+      <div class="section-heading intro-title">
         <h2>CoC <span>The Chain of Causation</span></h2>
         <p>In a Chain of Causation, the physical outcome of one action sets the initial conditions for the next. Consider a robot grasping an apple. As the arm rises, the apple rises with it. The gripper carries the apple over a bowl. When it opens, the apple falls inside.</p>
       </div>
@@ -140,7 +142,7 @@
               <a class="audio-preview" href="./assets/world-05/audio-alignment.png" aria-label="Enlarge the audio alignment figure">
                 <img src="./assets/world-05/audio-alignment.png" width="2400" height="949" loading="lazy" alt="Keyframes and waveforms for footsteps, melee attacks and a skill attack in a 25-second rollout.">
               </a>
-              <figcaption>Audio–visual event alignment <a href="https://arxiv.org/abs/2612.05986">ABot-World-0.5 report</a></figcaption>
+              <figcaption>Audio-visual event alignment <a href="https://arxiv.org/abs/2612.05986">ABot-World-0.5 report</a></figcaption>
             </figure>
             <div class="decoder-copy">
               <p>FantasyDecoder reconstructs video frames and audio waveform samples as each chunk arrives. It reuses features from the previous chunk and refines the video on a compact grid before upsampling to full resolution.</p>
@@ -330,10 +332,10 @@
 
     <section id="research" class="research">
       <div class="section-shell">
-        <div class="research-heading">
+        <div class="gallery-heading research-heading">
           <h2>Related research</h2>
           <p>Explore work from our research community on long rollouts, action control, physical reasoning, and 3D geometry.</p>
-          <div class="research-controls" hidden>
+          <div class="gallery-controls research-controls" hidden>
             <button type="button" aria-label="Previous research" aria-controls="research-projects">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
             </button>
@@ -342,7 +344,7 @@
             </button>
           </div>
         </div>
-        <div class="research-grid" id="research-projects" role="region" aria-label="Related research projects">
+        <div class="gallery-grid research-grid" id="research-projects" role="region" aria-label="Related research projects">
           <article class="research-work">
             <a class="research-image" href="https://fantasy-amap.github.io/LongForcing/" aria-label="Explore the LongForcing project"><img src="./assets/research/longforcing-title.webp" width="1920" height="1080" alt="Three moments from each of two LongForcing rollouts, in a factory and at a sunset altar." loading="lazy"></a>
             <div class="research-copy"><h3>LongForcing</h3><p>Extends teacher supervision to reduce drift in long autoregressive rollouts. Halo applies this distillation method to synchronized video and audio.</p><a href="https://fantasy-amap.github.io/LongForcing/">Explore LongForcing <span aria-hidden="true">↗</span></a><a href="https://amap-cvlab.github.io/abot-world-0-24h/">ABot-World-0 24-hour experiment <span aria-hidden="true">↗</span></a></div>
@@ -393,7 +395,7 @@
   </main>
   <footer class="footer">
     <div class="footer-inner">
-      <p><span>Let's</span> <span>explore</span><br><span>what</span> <span>comes</span> <span>next.</span></p>
+      <p class="closing"><span>Let's</span> <span>explore</span><br><span>what</span> <span>comes</span> <span>next.</span></p>
       <div class="action-row">
         <a class="button button-primary" href="https://github.com/amap-cvlab/ABot-World">Visit the repository <span aria-hidden="true">↗</span></a>
         <a class="button button-primary" href="https://abot-world.amap.com/">Play Iris on Studio <span aria-hidden="true">↗</span></a>
@@ -402,7 +404,7 @@
       <div class="footer-bottom"><a class="footer-logo" href="./" aria-label="ABot-World home"><img src="./assets/world-05/abot-logo-dark.png" alt=""><span>World</span></a><span>© 2026 Alibaba AMAP CV Lab</span><div><a href="https://abot-world.amap.com">Studio</a><a href="https://arxiv.org/abs/2607.19191">ABot-World-0 paper</a><a href="./abot-world-0.html">ABot-World-0</a></div></div>
     </div>
   </footer>
-  <dialog id="figure-viewer" aria-label="Audio–visual event alignment">
+  <dialog id="figure-viewer" aria-label="Audio-visual event alignment">
     <form method="dialog"><button type="submit" autofocus>Close</button></form>
     <div class="figure-scroll" tabindex="0"><img alt="The 25-second audio waveform with time-aligned events and selected frames."></div>
   </dialog>
