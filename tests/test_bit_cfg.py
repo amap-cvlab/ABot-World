@@ -4,6 +4,7 @@ from unittest.mock import Mock
 import torch
 
 from abot_world.bit.cli import REFERENCE_SLOTS, guided_flow, negative_conditions
+from abot_world.bit.utils.wan_wrapper import WanVAEWrapper
 
 
 class BitCFGTest(unittest.TestCase):
@@ -39,3 +40,13 @@ class BitCFGTest(unittest.TestCase):
         teacher.return_value = (cond, None)
         self.assertIs(guided_flow(teacher, None, None, {}, None, 1), cond)
         teacher.assert_called_once()
+
+
+    def test_vae_wrapper_defaults_to_wan22_and_rejects_other_types(self):
+        import inspect
+
+        default = inspect.signature(WanVAEWrapper.__init__).parameters["vae_type"].default
+        self.assertEqual(default, "Wan2.2_VAE")
+        for bad in ("Wan2.1_VAE", "Wan2.2", "wan2.2_vae"):
+            with self.assertRaises(ValueError):
+                WanVAEWrapper(vae_type=bad)
